@@ -1,170 +1,87 @@
-# Implementation and Analysis of Data Structures and Algorithms
+# Data Structures and Algorithms from Scratch
 
-**Authors:** Eduard Rednic, Oleksandr Yakovlev
+The classic data structures and algorithms written in plain Python, then timed to see if they behave the way Big O says they should.
 
-**Language:** Python 3
+![Sorting times: bubble and insertion sort climb steeply while merge sort stays almost flat](docs/sorting.png)
 
-**Main Notebook:** `Demo_file.ipynb`
+Everything is explained and demonstrated in one notebook: [notebook/Demo_file.ipynb](notebook/Demo_file.ipynb). GitHub shows it with all the results, so there is nothing to install just to read it.
 
-## 📋 Project Overview
+## Contributors
 
-This project explores the design, implementation, and practical analysis of fundamental data structures and algorithms in Python. Unlike standard library implementations, this project builds these structures from scratch to provide a deep understanding of their internal mechanics, memory management, and time complexity.
+Built for the *Data Structures and Algorithms* course at Turku University of Applied Sciences, autumn 2025.
 
-The project emphasizes **Big O analysis**, using empirical data and visualizations (Matplotlib) to demonstrate the performance differences between various algorithms (e.g., $O(n)$ vs $O(\log n)$).
+<table>
+  <tr>
+    <td align="center" width="260"><a href="https://github.com/Sairanyx"><img src="https://github.com/Sairanyx.png?size=200" width="100" alt="Eduard Rednic"><br><b>Eduard Rednic</b></a><br>AVL tree, binary tree, list, most of the notebook</td>
+    <td align="center" width="260"><a href="https://github.com/yasashagit"><img src="https://github.com/yasashagit.png?size=200" width="100" alt="Oleksandr Yakovlev"><br><b>Oleksandr Yakovlev</b></a><br>Sorting and searching, hash table, binary search tree, linked list, stack, queue, array</td>
+  </tr>
+</table>
 
-## 🛠 Features & Implementations
+## What's inside
 
-### 1. Data Structures
+| Structure | Highlights | Code |
+|---|---|---|
+| Array, List | Insert, delete and search by index or value, on top of Python lists | [datastructures.py](dsa/datastructures.py) |
+| Linked list | Singly linked, insert at the front or the end | [datastructures.py](dsa/datastructures.py) |
+| Stack, Queue | LIFO and FIFO, with every main operation in O(1) | [datastructures.py](dsa/datastructures.py) |
+| Hash table | Collisions handled by chaining, integer keys, fixed size | [hashtable.py](dsa/hashtable.py) |
+| Binary tree | Filled level by level, four traversals | [trees.py](dsa/trees.py) |
+| Binary search tree | Insert, search, delete and four traversals | [trees.py](dsa/trees.py) |
+| AVL tree | Rebalances itself with rotations after every insert | [trees.py](dsa/trees.py) |
 
--   **Linear Structures:**
-    
-    -   **Dynamic Arrays & Lists:** Custom implementation of resizeable arrays.
-        
-    -   **Linked Lists:** Singly and Doubly Linked Lists.
-        
-    -   **Stacks & Queues:** LIFO and FIFO structures implemented via linked nodes.
-        
--   **Non-Linear Structures:**
-    
-    -   **Hash Tables:** Implementation using **Chaining** for collision handling. Includes custom hash functions and dynamic resizing.
-        
-    -   **Binary Trees:** General tree structures.
-        
-    -   **Binary Search Trees (BST):** Ordered trees with recursive insertion/deletion.
-        
-    -   **AVL Trees:** Self-balancing binary search trees ensuring $O(\log n)$ lookup times.
-        
+| Algorithm | Average time | Code |
+|---|---|---|
+| Bubble sort | O(n²) | [algorithms.py](dsa/algorithms.py) |
+| Insertion sort | O(n²) | [algorithms.py](dsa/algorithms.py) |
+| Merge sort | O(n log n) | [algorithms.py](dsa/algorithms.py) |
+| Linear search | O(n) | [algorithms.py](dsa/algorithms.py) |
+| Binary search | O(log n) | [algorithms.py](dsa/algorithms.py) |
 
-### 2. Algorithms
+## Results
 
--   **Sorting:**
-    
-    -   Bubble Sort ($O(n^2)$)
-        
-    -   Insertion Sort ($O(n^2)$)
-        
-    -   Merge Sort ($O(n \log n)$)
-        
--   **Searching:**
-    
-    -   Linear Search ($O(n)$)
-        
-    -   Binary Search ($O(\log n)$) - Recursive and Iterative approaches.
-        
--   **Tree Traversals:**
-    
-    -   Depth-First: Pre-order, In-order, Post-order.
-        
-    -   Breadth-First: Level-order traversal.
-        
+**Sorting.** At 2,000 elements, bubble sort takes about 0.09 s and merge sort about 0.002 s.
 
-## 📊 Performance Analysis & Visualization
+**Searching.** In a list of one million items, linear search takes about 0.02 s. Binary search and the hash table stay so close to zero that they look flat.
 
-This project relies heavily on **Matplotlib** to generate performance graphs and **Graphviz** to visualize tree structures.
+| Linear and binary search | Linear search and hash table |
+|---|---|
+| ![Linear search time grows with the list, binary search stays near zero](docs/searching.png) | ![Linear search time grows with the list, hash table lookup stays near zero](docs/hash_table.png) |
 
-**Key Comparisons:**
+The trees can draw themselves. This is the AVL tree after adding ten programming languages one by one:
 
--   **Sorting Benchmarks:** Comparing execution time of Bubble Sort vs. Merge Sort on datasets ranging from 100 to 2,000 elements.
-    
--   **Search Efficiency:** Visualizing the massive efficiency gap between Linear Search and Binary Search (Log-scale analysis).
-    
--   **Hash Table Performance:** Demonstrating constant time $O(1)$ lookups vs. linear list scanning.
-    
--   **Tree Visualization:** Generating SVG diagrams of BST and AVL trees to visually verify structure and balancing rotations.
-    
+<p align="center"><img src="docs/avl_tree.svg" alt="A balanced AVL tree with JavaScript at the root" width="380"></p>
 
-## 📂 Project Structure
+## Run it yourself
 
-Plaintext
+You need Python 3 and, for the tree drawings, the [Graphviz](https://graphviz.org/download/) program itself.
 
-```
-├── dsa/                     # Source code for data structures
-│   ├── linked_list.py
-│   ├── stack_queue.py
-│   ├── hashtable.py         # Hash Table with Chaining
-│   └── trees.py             # BST and AVL implementations
-├── Demo_file.ipynb          # Main Jupyter Notebook (Demos & Benchmarks)
-├── README.md                # Project Documentation
-├── requirements.txt         # Dependencies
-└── images/                  # Generated graphs and visualizations
-
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
--   Python 3.8+
-    
--   Jupyter Notebook
-    
-
-### Installation
-
-1.  Clone the repository or download the files.
-    
-2.  Install the required Python libraries:
-    
-    Bash
-    
-    ```
-    pip install matplotlib graphviz jupyter
-    
-    ```
-    
-3.  **Graphviz Setup:**
-    
-    -   To render tree diagrams, you must install the Graphviz **system executable** (not just the Python library).
-        
-    -   **Windows:** Download the installer from [graphviz.org](https://graphviz.org/download/) and check **"Add to PATH"** during installation.
-        
-    -   **Mac:** `brew install graphviz`
-        
-    -   **Linux:** `sudo apt-get install graphviz`
-        
-
-### Running the Project
-
-Open the main notebook to see the code in action:
-
-Bash
-
-```
+```bash
+git clone https://github.com/Sairanyx/dsa_project.git
+cd dsa_project
+pip install -r requirements.txt
+cd notebook
 jupyter notebook Demo_file.ipynb
-
 ```
 
-## 🧪 Usage Examples
+Or use the code directly from the main folder:
 
-**Binary Search Usage:**
-
-Python
-
-```
-from dsa.searching import binary_search
-
-arr = [1, 3, 5, 7, 9, 11]
-index = binary_search(arr, 7)
-print(f"Found 7 at index: {index}")
-
-```
-
-**AVL Tree Visualization:**
-
-Python
-
-```
+```python
+from dsa.algorithms import binary_search, merge_sort
 from dsa.trees import AVLTree
 
-avl = AVLTree()
-for lang in ["Python", "Java", "C++"]:
-    avl.insert(lang)
+numbers = merge_sort([9, 1, 7, 3, 5])
+print(binary_search(numbers, 7))   # 3
 
-# Generates a visual diagram of the balanced tree
-avl.visualize() 
-
+tree = AVLTree()
+for n in [1, 2, 3, 4, 5, 6, 7]:
+    tree.insert(n)
+tree.preprint()                    # 4 2 1 3 6 5 7
 ```
 
-## 📈 Conclusion
+## Licence
 
-Through this project, we demonstrated that while simple structures (like Lists or Linear Search) are easier to implement, they often lack scalability. Advanced structures like **Hash Tables** and **AVL Trees** introduce complexity in implementation but provide necessary efficiency ($O(1)$ or $O(\log n)$) for large-scale applications.
+Copyright 2025-2026 Eduard Rednic and Oleksandr Yakovlev. **All rights reserved.** You are welcome to read and run the code to learn from it, but please don't copy it or hand it in as your own. See [LICENSE](LICENSE).
+
+---
+
+Part of my portfolio. More projects and my studies: [journey-to-ai-robotics](https://github.com/Sairanyx/journey-to-ai-robotics)
